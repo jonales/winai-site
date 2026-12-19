@@ -8,8 +8,10 @@
 - **WebP em duas larguras com `srcset`.** O peso da página no celular caiu de 2,9 MB para 438 KB.
 - **Fontes hospedadas no site.** O Google Fonts era o único terceiro; sem ele a página não fala com ninguém ao abrir,
   e some o bloqueio de renderização.
-- **Sem banner de consentimento.** Não há cookie, storage nem script não essencial. Um banner sem nada para recusar
-  seria ruído; ficou um aviso no rodapé e as políticas. O README explica como fazer se isso mudar.
+- **Aviso informativo em vez de banner de consentimento.** Não há cookie nem script não essencial, então não há o que
+  aceitar ou recusar. O aviso aparece sozinho na primeira visita (o visitante espera vê-lo) com um só botão,
+  "Entendi". Para não reaparecer a cada página, grava `winai.aviso` no localStorage por 12 meses: uso necessário,
+  sem identificar ninguém, listado na política de cookies. O README explica como virar banner se isso mudar.
 - **Fólio no celular some ao rolar para baixo e volta ao subir.** A pílula fixa cobria a última linha lida. Esconder
   ao descer libera o texto sem tirar o acesso ao capítulo atual; um fundo sólido não resolveria, porque o problema é
   a sobreposição, não a transparência. No desktop o fólio é uma coluna própria e não sobrepõe nada.
