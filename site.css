@@ -19,6 +19,9 @@
   --papel-soft: #4b5466;
   --papel-acc:  #a8470b;
 
+  /* Fundo atrás das capturas enquanto carregam (o WINAI agora tem tema escuro). */
+  --tela-fundo: var(--sc-surface);
+
   --margem: clamp(1.25rem, 5vw, 5.5rem);
   --folio-w: 0px;
 }
@@ -161,7 +164,7 @@ body[data-chao="papel"] .folio__lista a[aria-current="true"]::after { background
 .midia { margin: 0; position: relative; }
 .midia__quadro {
   overflow: hidden; border-radius: var(--sc-r-md);
-  background: #fff; box-shadow: var(--sc-e3), var(--sc-edge);
+  background: var(--tela-fundo); box-shadow: var(--sc-e3), var(--sc-edge);
   outline: 1px solid var(--sc-hairline);
 }
 .midia__quadro img { width: 100%; height: auto; }
@@ -246,7 +249,7 @@ body[data-chao="papel"] .folio__lista a[aria-current="true"]::after { background
 .venda__tela img {
   flex: 1 1 auto; min-height: 0; width: 100%; height: 100%;
   object-fit: cover; object-position: top left;
-  border-radius: var(--sc-r-md); background: #fff;
+  border-radius: var(--sc-r-md); background: var(--tela-fundo);
   box-shadow: var(--sc-e3), var(--sc-edge);
 }
 .venda__tela--danfe img { object-fit: contain; object-position: center; background: #e9e6df; padding: 1rem; }
@@ -296,7 +299,7 @@ body[data-chao="papel"] .folio__lista a[aria-current="true"]::after { background
 .r-sep { height: 0; border-top: 1px dashed #8b8f97; margin: 0.55rem 0 !important; }
 .r-qr {
   width: 84px; height: 84px; margin: 0.6rem auto 0.3rem;
-  background: url("telas/61-danfe-nfce.jpg") no-repeat;
+  background: url("telas/61-danfe-nfce.webp") no-repeat;
   background-size: 300px auto; background-position: -108px -434px;
 }
 .r-serrilha {
@@ -338,8 +341,9 @@ body[data-chao="papel"] .folio__lista a[aria-current="true"]::after { background
 .acervo__fecha p { margin: 0; font-size: var(--sc-t-lg); line-height: 1.45; color: var(--sc-ink-soft); text-wrap: pretty; }
 .peca { flex: 0 0 auto; width: clamp(17rem, 27vw, 25rem); }
 .peca__img {
-  aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--sc-r-md); background: #fff;
+  aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--sc-r-md); background: var(--tela-fundo);
   box-shadow: var(--sc-e3), var(--sc-edge);
+  outline: 1px solid var(--sc-hairline-strong); outline-offset: -1px;
 }
 .peca__img img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
 .peca h3 {
@@ -356,8 +360,11 @@ body[data-chao="papel"] .folio__lista a[aria-current="true"]::after { background
 .cap__grade--acesso { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; }
 .cap__grade--acesso .cap__h2 { font-size: var(--sc-t-2xl); }
 .midia--acesso { padding-bottom: 14%; }
+/* A captura da Auditoria é larga: mostra a tela inteira, sem recorte lateral. */
+.midia--acesso .midia__quadro--recorte { aspect-ratio: 1356 / 767; }
+.midia--acesso .midia__quadro--recorte img { object-position: top left; }
 .midia--acesso .midia__quadro--sobre {
-  position: absolute; width: 58%; left: -3%; bottom: 3%;
+  position: absolute; width: 50%; left: -3%; bottom: 0;
   box-shadow: var(--sc-e3), 0 0 0 6px var(--papel);
 }
 .midia--acesso figcaption { position: absolute; right: 0; bottom: -2.2rem; width: 38%; text-align: right; }
@@ -440,7 +447,7 @@ body[data-chao="papel"] .folio__lista a[aria-current="true"]::after { background
 
 /* print de celular por cima do painel (I) e no acervo (V): retrato, não paisagem */
 .midia--balcao .midia__quadro--celular { width: 21%; right: 2%; bottom: -4%; border-radius: 18px; }
-.peca__img--celular { background: #e9edf3; }
+.peca__img--celular { background: var(--tela-fundo); }
 .peca__img--celular img { object-fit: contain; object-position: center; }
 @media (max-width: 999px) {
   .midia--balcao .midia__quadro--celular { width: 34%; }
