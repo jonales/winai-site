@@ -3,12 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>WINAI Gestão Integrada</title>
-<meta name="description" content="Plataforma web de gestão para redes de lojas, integrada ao ERP Winthor: pedidos, caixa com NFC-e, PIX, transferências, metas e etiquetas.">
+<title>WINAI Gestão Integrada · gestão de lojas direto no Winthor</title>
+<meta name="description" content="Sistema web para redes de lojas que grava direto no ERP Winthor: pedidos, caixa com NFC-e, PIX, transferências, metas, etiquetas e integração com OTO e DataCrazy CRM. Versão 7.1.">
+<link rel="canonical" href="https://winai.app.br/">
 <meta name="theme-color" content="#0c1220">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="WINAI Gestão Integrada">
+<meta property="og:url" content="https://winai.app.br/">
 <meta property="og:title" content="WINAI Gestão Integrada">
-<meta property="og:description" content="A loja inteira, direto no Winthor.">
-<meta property="og:image" content="winai-logo.png">
+<meta property="og:description" content="A loja inteira, direto no Winthor. Pedidos, caixa com NFC-e, PIX e CRM numa tela web, agora com tema escuro.">
+<meta property="og:image" content="https://winai.app.br/og-winai.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Painel inicial do WINAI no tema escuro">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WINAI Gestão Integrada">
+<meta name="twitter:description" content="A loja inteira, direto no Winthor. Pedidos, caixa com NFC-e, PIX e CRM numa tela web, agora com tema escuro.">
+<meta name="twitter:image" content="https://winai.app.br/og-winai.jpg">
+<meta name="twitter:image:alt" content="Painel inicial do WINAI no tema escuro">
 <link rel="icon" href="winai-logo.png" type="image/png">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -48,7 +61,7 @@
       <h1 class="rosto__titulo">A loja inteira, direto no&nbsp;Winthor.</h1>
       <p class="rosto__sub">Pedidos, caixa com NFC-e, PIX, transferências, metas e etiquetas para todas as filiais, numa tela web, no computador ou no celular.</p>
     </div>
-    <p class="rosto__rodape"><span>4C3RT0 Sistemas</span></p>
+    <p class="rosto__rodape"><span>4C3RT0 Sistemas</span><a href="#novidades">Novo na versão 7.1: tema escuro, DataCrazy CRM e relatórios em A4</a></p>
   </header>
 
   <!-- I · O balcão: parallax na coluna de mídia -->
@@ -58,6 +71,7 @@
         <p class="cap__num">I</p>
         <h2 class="cap__h2">Tudo que a loja faz, numa tela&nbsp;só.</h2>
         <p class="cap__corpo">As rotinas do dia a dia da loja e da gestão ficam numa única aplicação web, sem instalar nada nas máquinas. Funciona no computador, no tablet e no celular, e pode ser instalada como aplicativo. As telas seguem o padrão de acessibilidade WCAG 2.1 AA, e cada uma tem o botão <b>?</b> que explica como ela funciona.</p>
+        <p class="cap__corpo">O tema claro ou escuro segue a preferência do sistema e pode ser trocado a qualquer momento pelo botão no topo.</p>
         <p class="cap__corpo">O acesso é o do Winthor: usuário e senha do ERP, e cada tela respeita as permissões de rotina já cadastradas para o usuário.</p>
       </div>
       <figure class="midia midia--balcao">
@@ -67,7 +81,7 @@
         <div class="midia__quadro midia__quadro--sobre midia__quadro--celular" data-sc-parallax="0.7">
           <img src="telas/70-celular-login-800.webp" srcset="telas/70-celular-login-800.webp 800w, telas/70-celular-login.webp 1500w" sizes="(min-width: 1000px) 12vw, 34vw" width="1500" height="2277" loading="lazy" decoding="async" alt="Tela de login do WINAI no celular, com usuário e senha do Winthor">
         </div>
-        <figcaption>Painel inicial no computador e login no celular. Capturas feitas em homologação; dados de clientes e valores aparecem desfocados de propósito.</figcaption>
+        <figcaption>Painel inicial no computador e login no celular, no tema escuro. Capturas da versão 7.1.2 feitas em homologação; dados de clientes e valores aparecem desfocados de propósito.</figcaption>
       </figure>
     </div>
   </section>
@@ -183,6 +197,7 @@
         <h2 class="cap__h2">O que roda enquanto a loja&nbsp;vende.</h2>
         <p class="cap__corpo"><b>Faturamento automático.</b> Fatura os pedidos liberados das filiais configuradas, confere a nota, ajusta o estoque quando falta saldo e avisa no WhatsApp.</p>
         <p class="cap__corpo"><b>OTO CRM.</b> Todo dia, as vendas do dia anterior e os cadastros que elas usam vão ao CRM. O que falhou é tentado de novo e os dias que ficaram para trás são recuperados.</p>
+        <p class="cap__corpo"><b>DataCrazy CRM.</b> O cliente vira lead pelo CPF ou CNPJ, o pedido vira negócio com os itens e a venda fica ligada ao atendente.</p>
         <p class="cap__corpo"><b>PIX.</b> Pago, o título é baixado sozinho no Winthor; a devolução só sai com aprovação de um responsável.</p>
       </div>
       <div class="placar" data-sc-in>
@@ -213,10 +228,11 @@
         <article class="peca"><div class="peca__img"><img src="telas/15-gestao-inventario-800.webp" srcset="telas/15-gestao-inventario-800.webp 800w, telas/15-gestao-inventario.webp 1366w" sizes="(min-width: 1000px) 25rem, 17rem" width="1366" height="1009" loading="lazy" alt="Tela de gestão do inventário"></div><h3>Inventário</h3><p class="peca__quem">Estoque</p><p>Contagem e gestão do inventário.</p></article>
         <article class="peca"><div class="peca__img"><img src="telas/18-configuracao-metas-800.webp" srcset="telas/18-configuracao-metas-800.webp 800w, telas/18-configuracao-metas.webp 1366w" sizes="(min-width: 1000px) 25rem, 17rem" width="1366" height="1056" loading="lazy" alt="Tela de configuração de metas"></div><h3>Metas</h3><p class="peca__quem">Gestão</p><p>Por vendedor, supervisor, gerente e comprador, com relatório.</p></article>
         <article class="peca"><div class="peca__img"><img src="telas/20-etiquetas-800.webp" srcset="telas/20-etiquetas-800.webp 800w, telas/20-etiquetas.webp 1366w" sizes="(min-width: 1000px) 25rem, 17rem" width="1366" height="1564" loading="lazy" alt="Editor de etiquetas"></div><h3>Etiquetas</h3><p class="peca__quem">Loja</p><p>Editor visual, Zebra ou impressora comum, oferta De/Por.</p></article>
+        <article class="peca"><div class="peca__img"><img src="telas/23-vendas-800.webp" srcset="telas/23-vendas-800.webp 800w, telas/23-vendas.webp 1366w" sizes="(min-width: 1000px) 25rem, 17rem" width="1366" height="850" loading="lazy" alt="Pesquisa de faturamento por filial, com filtros e exportação"></div><h3>Relatórios</h3><p class="peca__quem">Gestão</p><p>Vendas e faturamento por filial, supervisor e vendedor. PDF em A4 retrato, Excel e CSV com o cabeçalho da filial.</p></article>
         <article class="peca"><div class="peca__img peca__img--celular"><img src="telas/73-celular-novo-pedido-800.webp" srcset="telas/73-celular-novo-pedido-800.webp 800w, telas/73-celular-novo-pedido.webp 1500w" sizes="(min-width: 1000px) 25rem, 17rem" width="1500" height="2277" loading="lazy" alt="Novo pedido no celular"></div><h3>Celular</h3><p class="peca__quem">Vendedor externo</p><p>As mesmas telas no celular, sem rolagem lateral e com o leitor pela câmera.</p></article>
         <article class="peca"><div class="peca__img"><img src="telas/30-terminal-consulta-preco-produto-800.webp" srcset="telas/30-terminal-consulta-preco-produto-800.webp 800w, telas/30-terminal-consulta-preco-produto.webp 1366w" sizes="(min-width: 1000px) 25rem, 17rem" width="1366" height="683" loading="lazy" alt="Terminal de consulta de preço mostrando um produto"></div><h3>Preço</h3><p class="peca__quem">Cliente</p><p>Terminal com leitor e propagandas em tela cheia, sem login.</p></article>
         <div class="acervo__fecha">
-          <p>E ainda: vendas por filial, política de preço fixo, desconto com autorização, disparos de WhatsApp, relatório PIX e o perfil de cada funcionário, com documentos, banco e chave PIX.</p>
+          <p>E ainda: política de preço fixo, desconto com autorização, disparos de WhatsApp, relatório PIX, o canal de sugestões e melhorias e o perfil de cada funcionário, com documentos, banco e chave PIX.</p>
         </div>
       </div>
     </div>
@@ -248,6 +264,16 @@
         <h2 class="cap__h2">Na bancada.</h2>
         <p class="cap__corpo">O WINAI cresce por etapas, e cada uma só avança com a anterior testada em homologação.</p>
       </div>
+      <div class="novidades" id="novidades">
+        <h3 class="novidades__titulo">Novo na versão 7.1 <span>dezembro de 2026</span></h3>
+        <dl class="novidades__lista">
+          <div><dt>Tema escuro</dt><dd>Segue a preferência do sistema e troca pelo botão no topo, em todas as telas.</dd></div>
+          <div><dt>DataCrazy CRM</dt><dd>Leads por CPF ou CNPJ, negócios com os itens do pedido e vendas ligadas ao atendente.</dd></div>
+          <div><dt>Relatórios</dt><dd>PDF num layout único em A4 retrato, Excel e CSV com o cabeçalho da filial.</dd></div>
+          <div><dt>Sugestões e melhorias</dt><dd>Qualquer usuário envia ideias e problemas; o administrador faz a triagem.</dd></div>
+        </dl>
+        <p class="novidades__mais">Todas as telas e módulos, com as capturas da versão atual: <a href="https://github.com/jonales/winai-apresentacao">apresentação completa no GitHub</a>.</p>
+      </div>
       <div class="listas" data-sc-in data-sc-stagger="70">
         <div>
           <h3>Em produção</h3>
@@ -255,14 +281,13 @@
             <li>PIX no caixa do Winthor: cobrança, baixa, cancelamento e devolução, ciclo validado</li>
             <li>Envio diário ao OTO CRM, no lugar dos fluxos antigos</li>
             <li>Auditoria de acessos e bloqueio de IP</li>
-            <li>Envio do cupom ao cliente por WhatsApp e e-mail, com o servidor de e-mail de cada filial</li>
-            <li>Conferência de bônus e aplicativo instalável</li>
+            <li>Cupom ao cliente por WhatsApp ou e-mail, com o DANFE em PDF e o XML, e aviso se a venda for cancelada</li>
+            <li>Perfil do funcionário, conferência de bônus e aplicativo instalável</li>
           </ul>
         </div>
         <div>
           <h3>Em andamento</h3>
           <ul>
-            <li>Na próxima versão: cupom por e-mail com o DANFE em PDF e o XML, aviso de cancelamento ao cliente e perfil completo do funcionário</li>
             <li>Piloto da NFC-e do caixa web em produção</li>
             <li>Formas de pagamento e faturamento da venda do caixa no Winthor, como no cupom</li>
             <li>TEF com pinpad no caixa web</li>
@@ -274,17 +299,24 @@
     </div>
   </section>
 
-  <!-- Colofão: o fechamento fica parado, tipo pequeno, convite em texto corrido -->
-  <footer class="colofao chao-papel" data-capitulo="" data-titulo="">
-    <div class="colofao__miolo">
-      <img class="colofao__logo" src="winai-logo.png" width="56" height="56" alt="">
-      <p class="colofao__convite">Quer conhecer ou implantar o WINAI na sua rede? <a href="https://github.com/jonales/winai-site/issues/new">Fale com a gente</a>.</p>
-      <p class="colofao__ficha">WINAI Gestão Integrada, desenvolvido por 4C3RT0 Sistemas. Aplicação web em Java 21 com Spring Boot, telas em Jakarta Faces com PrimeFaces, banco Oracle (o mesmo do Winthor) e Apache Tomcat. Estrutura do banco versionada com Flyway; testes automatizados a cada versão gerada.</p>
-      <p class="colofao__ficha">Telas no padrão de acessibilidade WCAG 2.1 AA e política de privacidade conforme a LGPD. Capturas feitas em homologação, com dados desfocados. O código-fonte é privado. © 2025-2026, todos os direitos reservados.</p>
-    </div>
-  </footer>
-
 </main>
+
+<!-- Colofão: o fechamento fica parado, tipo pequeno, convite em texto corrido -->
+<footer class="colofao chao-papel" data-capitulo="" data-titulo="">
+  <div class="colofao__miolo">
+    <img class="colofao__logo" src="winai-logo.png" width="56" height="56" alt="">
+    <p class="colofao__convite">Quer conhecer ou implantar o WINAI na sua rede? Fale conosco: <a href="mailto:suporte@4c3rt0.com.br">suporte@4c3rt0.com.br</a></p>
+    <p class="colofao__ficha">WINAI Gestão Integrada, desenvolvido por 4C3RT0 Sistemas. Aplicação web em Java 25 LTS com Spring Boot, telas em Jakarta Faces com PrimeFaces, banco Oracle (o mesmo do Winthor) e Apache Tomcat. Estrutura do banco versionada com Flyway; testes automatizados a cada versão gerada.</p>
+    <p class="colofao__ficha">No sistema, telas no padrão de acessibilidade WCAG 2.1 AA e política de privacidade conforme a LGPD. Capturas feitas em homologação, com dados desfocados. O código-fonte é privado.</p>
+    <p class="colofao__ficha colofao__aviso">Esta página não usa cookies, analytics nem rastreadores, e não carrega nada de terceiros.</p>
+    <nav class="colofao__links" aria-label="Rodapé">
+      <a href="privacidade.html">Política de privacidade</a>
+      <a href="cookies.html">Política de cookies</a>
+      <a href="https://github.com/jonales/winai-apresentacao">Apresentação completa</a>
+    </nav>
+    <p class="colofao__direitos">© 2024–2027 4C3RT0 Sistemas. Todos os direitos reservados.</p>
+  </div>
+</footer>
 
 <script src="scrollcraft.js"></script>
 <script>ScrollCraft.mount(document.body);</script>
