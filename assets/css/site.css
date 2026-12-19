@@ -301,7 +301,7 @@ body[data-chao="papel"] .folio__lista a[aria-current="true"]::after { background
 .r-sep { height: 0; border-top: 1px dashed #8b8f97; margin: 0.55rem 0 !important; }
 .r-qr {
   width: 84px; height: 84px; margin: 0.6rem auto 0.3rem;
-  background: url("telas/61-danfe-nfce.webp") no-repeat;
+  background: url("../imagens/telas/61-danfe-nfce.webp") no-repeat;
   background-size: 300px auto; background-position: -108px -434px;
 }
 .r-serrilha {

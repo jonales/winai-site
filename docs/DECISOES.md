@@ -22,3 +22,11 @@
 - **Novidades só do README público** do `winai-apresentacao` (tema escuro, DataCrazy CRM, relatórios A4/Excel/CSV,
   Sugestões e melhorias, Java 25 LTS). Funções posteriores às capturas (liberação de bloqueio no faturamento,
   12/12) ficaram de fora até entrarem no README público.
+
+## 2026-12-18 · Organização dos arquivos
+
+- **Tudo que a página carrega fica em `assets/`** (css, js, fontes, imagens/telas); na raiz ficam só as páginas, o
+  sitemap, o robots e o README. Documentação de processo (decisões, brief do scroll-craft) foi para `docs/`.
+- **Nomes de pastas em português** (`fontes`, `imagens`, `telas`), no mesmo idioma do conteúdo e do código do site.
+- Na Hostinger, os arquivos antigos da raiz (`site.css`, `site.js`, `aviso.js`, `scrollcraft.*`, `fonts/`, `telas/`,
+  `winai-logo.png`, `og-winai.jpg`) devem ser apagados depois do envio da nova estrutura.
