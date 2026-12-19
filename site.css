@@ -516,3 +516,64 @@ html {
    Sem JS as classes não existem e a imagem aparece normalmente. */
 img.carregando { opacity: 0; }
 img.carregou { opacity: 1; transition: opacity 180ms var(--sc-ease-out); }
+
+/* ------------------------------------------- páginas de política (doc) */
+.pagina-doc { background: var(--papel); }
+.doc-topo {
+  display: flex; justify-content: space-between; align-items: center; gap: var(--sc-4); flex-wrap: wrap;
+  padding: var(--sc-4) var(--margem);
+}
+.doc-topo a { color: inherit; text-decoration: none; }
+.doc-topo__marca { display: inline-flex; align-items: center; gap: 0.7rem; font-family: var(--sc-font-display); font-weight: 600; }
+.doc-topo__voltar {
+  font-size: var(--sc-t-sm); color: var(--sc-ink-soft) !important;
+  text-decoration: underline !important; text-decoration-color: var(--sc-accent) !important; text-underline-offset: 0.22em;
+}
+@media (hover: hover) and (pointer: fine) { .doc-topo__voltar:hover { color: var(--sc-ink) !important; } }
+.doc { padding: var(--sc-8) var(--margem) var(--sc-8); }
+.doc__miolo { max-width: 44rem; margin-inline: auto; }
+.doc__titulo {
+  margin: 0; font-family: var(--sc-font-display); font-size: var(--sc-t-3xl); font-weight: 620; font-stretch: 92%;
+  line-height: 1; letter-spacing: -0.032em; text-wrap: balance;
+}
+.doc .doc__data { margin: var(--sc-4) 0 0; font-size: var(--sc-t-sm); color: var(--sc-ink-soft); }
+.doc .doc__resumo {
+  margin: var(--sc-7) 0 0; padding-left: var(--sc-5); border-left: 2px solid var(--sc-accent);
+  font-family: var(--sc-font-display); font-size: var(--sc-t-lg); line-height: 1.45; color: var(--sc-ink); text-wrap: pretty;
+}
+.doc__indice { margin: var(--sc-7) 0 0; padding: var(--sc-4) 0; border-block: 1px solid var(--sc-hairline); }
+.doc__indice ol { margin: 0; padding-left: 1.3rem; columns: 2 16rem; column-gap: var(--sc-7); font-size: var(--sc-t-sm); }
+.doc__indice li { padding: 0.2rem 0; break-inside: avoid; }
+.doc h2 {
+  margin: var(--sc-8) 0 var(--sc-4); font-family: var(--sc-font-display); font-size: var(--sc-t-xl);
+  font-weight: 620; letter-spacing: -0.02em; line-height: 1.15;
+}
+.doc p, .doc li { line-height: 1.68; color: var(--sc-ink-soft); text-wrap: pretty; }
+.doc p { margin: 0 0 var(--sc-4); }
+.doc b { color: var(--sc-ink); font-weight: 600; }
+.doc ul, .doc__lista-num { margin: 0 0 var(--sc-4); padding-left: 1.3rem; }
+.doc li + li { margin-top: var(--sc-2); }
+.doc a { color: var(--sc-accent); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+@media (hover: hover) and (pointer: fine) { .doc a:hover { color: var(--sc-ink); } }
+.doc__tabela { margin: 0 0 var(--sc-5); overflow-x: auto; }
+.doc__tabela table { width: 100%; border-collapse: collapse; font-size: var(--sc-t-sm); }
+.doc__tabela caption { caption-side: top; text-align: left; padding-bottom: var(--sc-3); color: var(--sc-ink-soft); }
+.doc__tabela th {
+  text-align: left; font-weight: 500; font-size: var(--sc-t-xs); letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--sc-ink-soft); padding: 0 var(--sc-3) var(--sc-3) 0; border-bottom: 1px solid var(--sc-hairline-strong);
+}
+.doc__tabela td { padding: var(--sc-3) var(--sc-3) var(--sc-3) 0; border-bottom: 1px solid var(--sc-hairline); vertical-align: top; line-height: 1.5; }
+.doc__vazio { color: var(--sc-ink); }
+.colofao--doc { min-height: 0; padding-block: var(--sc-7); border-top: 1px solid var(--sc-hairline); }
+.colofao--doc .colofao__miolo { max-width: 44rem; margin-inline: auto; }
+.colofao__links a[aria-current="page"] { text-decoration: none; color: var(--sc-ink-soft); }
+/* Rolagem interna (tabelas largas) no chão de papel: trilho claro, polegar na tinta. */
+.chao-papel { scrollbar-color: color-mix(in oklab, var(--papel-soft) 60%, var(--papel)) transparent; }
+.chao-papel ::-webkit-scrollbar-track { background: transparent; }
+.chao-papel ::-webkit-scrollbar-thumb { background: color-mix(in oklab, var(--papel-soft) 60%, var(--papel)); border-color: var(--papel); }
+@media (max-width: 560px) {
+  /* Tabela de cookies com 5 colunas: no celular, cada célula com o rótulo da coluna. */
+  .doc__tabela--empilha thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .doc__tabela--empilha tr, .doc__tabela--empilha td { display: block; }
+  .doc__tabela--empilha td[data-rotulo]::before { content: attr(data-rotulo) ": "; color: var(--sc-ink-soft); }
+}
