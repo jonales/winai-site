@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://winai.app.br/sitemap.xml
