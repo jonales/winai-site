@@ -1,6 +1,6 @@
 /* WINAI · comportamento próprio da página.
    A engine (scrollcraft.js) não é editada; aqui ficam o fólio, os contadores
-   em pt-BR e a bobina do capítulo III. */
+   em pt-BR, a bobina do capítulo III e a entrada suave das capturas. */
 (function () {
   'use strict';
 
@@ -104,8 +104,31 @@
     venda.classList.toggle('esta-imprimindo', imprimindo);
   }
 
+  // ---- fólio no celular: some ao descer, volta ao subir -------------------
+  var ultimoY = scrollY, celular = matchMedia('(max-width: 999px)');
+  function recolher() {
+    var y = scrollY, dy = y - ultimoY;
+    if (Math.abs(dy) < 6) return;
+    var perto = y + innerHeight >= document.documentElement.scrollHeight - 4;
+    document.body.classList.toggle('folio-recolhido', celular.matches && dy > 0 && !perto);
+    ultimoY = y;
+  }
+  // Abrir o fólio pelo teclado sempre o traz de volta.
+  document.addEventListener('focusin', function (e) {
+    if (e.target.closest && e.target.closest('.folio')) document.body.classList.remove('folio-recolhido');
+  });
+
+  // ---- capturas: aparecem suaves quando terminam de carregar -------------
+  Array.prototype.forEach.call(document.querySelectorAll('img[loading="lazy"]'), function (img) {
+    if (img.complete) return;
+    img.classList.add('carregando');
+    function pronto() { img.classList.remove('carregando'); img.classList.add('carregou'); }
+    img.addEventListener('load', pronto, { once: true });
+    img.addEventListener('error', pronto, { once: true });
+  });
+
   var pendente = false;
-  function quadro() { pendente = false; folio(); bobina(); }
+  function quadro() { pendente = false; folio(); bobina(); recolher(); }
   function pedir() { if (!pendente) { pendente = true; requestAnimationFrame(quadro); } }
 
   addEventListener('scroll', pedir, { passive: true });

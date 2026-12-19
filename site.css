@@ -76,7 +76,7 @@ body[data-chao="papel"] .folio { color: var(--papel-ink); background: var(--pape
   display: block; min-width: 2.75rem; padding: 0.35rem 0.4rem;
   text-align: center; border-radius: var(--sc-r-sm);
   font-family: var(--sc-font-display); font-size: 0.78rem; font-weight: 600;
-  letter-spacing: 0.04em; opacity: 0.42;
+  letter-spacing: 0.04em; opacity: 0.66;
   transition: opacity var(--sc-d-fast) var(--sc-ease-out);
 }
 @media (hover: hover) and (pointer: fine) {
@@ -105,8 +105,10 @@ body[data-chao="papel"] .folio__lista a[aria-current="true"]::after { background
     background: color-mix(in oklab, var(--sc-canvas) 86%, transparent);
     color: var(--sc-ink);
     box-shadow: var(--sc-e2);
-    opacity: 0; transition: opacity var(--sc-d-base) var(--sc-ease-out);
+    opacity: 0; transition: opacity var(--sc-d-base) var(--sc-ease-out), transform var(--sc-d-base) var(--sc-ease-out);
   }
+  /* Some ao rolar para baixo (não cobre o texto que se lê) e volta ao rolar para cima. */
+  body.folio-recolhido .folio { transform: translateY(calc(100% + 1.5rem)); }
   body[data-chao="papel"] .folio { color: var(--sc-ink); background: color-mix(in oklab, var(--sc-canvas) 86%, transparent); }
   body.tem-capitulo .folio { opacity: 1; }
   .folio__marca, .folio__lista { display: none; }
@@ -136,7 +138,7 @@ body[data-chao="papel"] .folio__lista a[aria-current="true"]::after { background
   font-size: var(--sc-t-lg); line-height: 1.5; color: var(--sc-ink-soft); text-wrap: pretty;
 }
 .rosto__rodape {
-  display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin: 0;
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin: 0;
   padding-top: var(--sc-4); border-top: 1px solid var(--sc-hairline);
   font-size: var(--sc-t-sm); color: var(--sc-ink-soft);
 }
@@ -377,6 +379,19 @@ body[data-chao="papel"] .folio__lista a[aria-current="true"]::after { background
 
 /* ---------------------------------------------------------- VII · bancada */
 .cap__grade--bancada { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: start; }
+.cap__grade--bancada .cap__texto { grid-row: span 2; }
+
+/* Novo na versão: quatro fatos, sem cartões */
+.novidades { border-top: 2px solid var(--sc-accent); padding-top: var(--sc-5); }
+.novidades__titulo {
+  margin: 0 0 var(--sc-6); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 1rem;
+  font-family: var(--sc-font-display); font-size: var(--sc-t-xl); font-weight: 620; letter-spacing: -0.02em;
+}
+.novidades__titulo span { font-family: var(--sc-font-text); font-size: var(--sc-t-sm); font-weight: 400; letter-spacing: 0; color: var(--sc-ink-soft); }
+.novidades__lista { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sc-6) var(--sc-7); }
+.novidades__lista dt { font-family: var(--sc-font-display); font-weight: 620; font-size: var(--sc-t-lg); color: var(--sc-accent); }
+.novidades__lista dd { margin: var(--sc-2) 0 0; color: var(--sc-ink-soft); line-height: 1.55; max-width: 40ch; }
+.novidades__mais { margin: var(--sc-6) 0 0; font-size: var(--sc-t-sm); color: var(--sc-ink-soft); }
 .listas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sc-7); }
 .listas h3 {
   margin: 0 0 var(--sc-4); font-family: var(--sc-font-display); font-size: var(--sc-t-lg); font-weight: 620;
@@ -401,10 +416,20 @@ body[data-chao="papel"] .folio__lista a[aria-current="true"]::after { background
 @media (hover: hover) and (pointer: fine) { .colofao__convite a:hover { color: var(--sc-ink); } }
 .colofao__convite a:active { color: var(--sc-ink); }
 .colofao__ficha { margin: 0 0 var(--sc-4); max-width: 60ch; font-size: var(--sc-t-sm); line-height: 1.6; color: var(--sc-ink-soft); }
+.colofao__aviso { color: var(--sc-ink); }
+.colofao__links {
+  display: flex; flex-wrap: wrap; gap: var(--sc-2) var(--sc-5);
+  margin: var(--sc-6) 0 var(--sc-4); padding-top: var(--sc-4); border-top: 1px solid var(--sc-hairline);
+  font-size: var(--sc-t-sm);
+}
+.colofao__direitos { margin: 0; font-size: var(--sc-t-xs); color: var(--sc-ink-soft); }
 
 /* --------------------------------------------------------------- celular */
 @media (max-width: 999px) {
   .cap__grade--balcao, .cap__grade--winthor, .cap__grade--acesso, .cap__grade--bancada { grid-template-columns: 1fr; }
+  .cap__grade--bancada .cap__texto { grid-row: auto; }
+  /* espaço para a pílula do fólio não cobrir a última linha */
+  .colofao { padding-bottom: calc(var(--sc-8) + 3.5rem); }
   .cap__grade--sozinho { grid-template-columns: 1fr; grid-template-areas: "texto" "placar" "midia"; }
   .midia--balcao figcaption, .midia--acesso figcaption { position: static; width: auto; text-align: left; }
   .midia--balcao, .midia--acesso { padding-bottom: 0; }
@@ -413,6 +438,7 @@ body[data-chao="papel"] .folio__lista a[aria-current="true"]::after { background
 }
 @media (max-width: 860px) {
   .listas { grid-template-columns: 1fr; gap: var(--sc-6); }
+  .novidades__lista { grid-template-columns: 1fr; }
   .rotinas td:nth-child(2) { display: none; }
   .rotinas th:nth-child(2) { display: none; }
   .rotinas td:first-child { width: 4.2rem; font-size: var(--sc-t-lg); }
@@ -443,6 +469,8 @@ body[data-chao="papel"] .folio__lista a[aria-current="true"]::after { background
 @media (prefers-reduced-motion: reduce) {
   .bobina__papel { transform: translate3d(0, calc(var(--impresso, 0) * -1px), 0); }
   .pular { transition: none; }
+  .folio { transition: none; }
+  img.carregando, img.carregou { transition: none; opacity: 1; }
 }
 
 /* print de celular por cima do painel (I) e no acervo (V): retrato, não paisagem */
@@ -452,3 +480,39 @@ body[data-chao="papel"] .folio__lista a[aria-current="true"]::after { background
 @media (max-width: 999px) {
   .midia--balcao .midia__quadro--celular { width: 34%; }
 }
+
+/* ------------------------------------------------- links do texto corrido */
+.rosto__rodape a, .novidades__mais a, .colofao__links a {
+  color: inherit; text-decoration-color: var(--sc-accent); text-decoration-thickness: 1px; text-underline-offset: 0.22em;
+  transition: color var(--sc-d-fast) var(--sc-ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .rosto__rodape a:hover, .novidades__mais a:hover, .colofao__links a:hover { color: var(--sc-accent); }
+}
+
+/* ------------------------------------------------------------- âncoras */
+html { scroll-padding-top: var(--sc-4); }
+[id] { scroll-margin-top: var(--sc-4); }
+
+/* ------------------------------------------- barra de rolagem da marca */
+html {
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--sc-ink-soft) 55%, var(--sc-canvas)) var(--sc-canvas);
+}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--sc-canvas); }
+::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--sc-ink-soft) 55%, var(--sc-canvas));
+  border: 2px solid var(--sc-canvas); border-radius: var(--sc-r-pill);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--sc-accent); }
+::-webkit-scrollbar-corner { background: var(--sc-canvas); }
+::selection { background: color-mix(in oklab, var(--sc-accent) 35%, transparent); }
+
+/* ---------------------------------------- capturas: entram sem salto */
+/* A moldura já reserva o espaço (width/height ou aspect-ratio) e mostra
+   --tela-fundo; a imagem só aparece suave quando termina de carregar.
+   Sem JS as classes não existem e a imagem aparece normalmente. */
+img.carregando { opacity: 0; }
+img.carregou { opacity: 1; transition: opacity 180ms var(--sc-ease-out); }
